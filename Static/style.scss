@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+$bg_colour: #0D131A;
+$surface: #161B22;
+$text_norm: #F9FAFB;
+$text_muted: #A0AEC0;
+$accent1: #FFD400;
+$accent2: #E6B800;
+$structural: #525F70;
+
+$textFont: '"Inter", sans-serif';
+$prettyTextFont: '"JetBrains Mono", monospace';
+
+body{
+    font-family: $textFont;
+    color: $text_norm;
+}
