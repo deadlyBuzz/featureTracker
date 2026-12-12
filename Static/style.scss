@@ -8,10 +8,11 @@ $accent1: #FFD400;
 $accent2: #E6B800;
 $structural: #525F70;
 
-$textFont: '"Inter", sans-serif';
+$textFont: "Inter", sans-serif;
 $prettyTextFont: '"JetBrains Mono", monospace';
 
 body{
     font-family: $textFont;
     color: $text_norm;
+    background: $surface;
 }
