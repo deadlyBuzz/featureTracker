@@ -8,8 +8,35 @@ $accent1: #FFD400;
 $accent2: #E6B800;
 $structural: #525F70;
 
-$textFont: "Inter", sans-serif;
+$textFont: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 $prettyTextFont: '"JetBrains Mono", monospace';
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("../fonts/OpenMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("../fonts/OpenMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenMono";
+  src: url("../fonts/OpenMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
 
 body{
     font-family: $textFont;

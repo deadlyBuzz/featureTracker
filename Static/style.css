@@ -1,6 +1,30 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+@font-face {
+  font-family: "OpenMono";
+  src: url("../fonts/OpenMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMono";
+  src: url("../fonts/OpenMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMono";
+  src: url("../fonts/OpenMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-stretch: 100%;
+  font-style: normal;
+  font-display: swap;
+}
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   color: #F9FAFB;
   background: #161B22;
 }/*# sourceMappingURL=style.css.map */
