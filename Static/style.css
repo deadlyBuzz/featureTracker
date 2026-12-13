@@ -27,4 +27,8 @@ body {
   font-family: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   color: #F9FAFB;
   background: #161B22;
+}
+
+h1 {
+  font-family: "JetBrains Mono", monospace;
 }/*# sourceMappingURL=style.css.map */

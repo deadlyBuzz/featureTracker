@@ -1,11 +1,10 @@
 from datetime import date
-from sqlalchemy import Column, Integer, String, Date, ForeignKey
-from sqlalchemy.orm import declarative_base, relationship
+from flask_sqlalchemy import SQLAlchemy
 
-Base = declarative_base()
+db = SQLAlchemy()
 
 
-class User(Base):
+class User(db.Model):
     """ Model for the users table
 
     Attributes
@@ -16,150 +15,178 @@ class User(Base):
 
     """
     __tablename__ = 'users'
-    id = Column(Integer, primary_key=True)
-    name = Column(String, nullable=False)
-    email = Coiumn(String, unique=True)
+    id = db.mapped_column(db.Integer, primary_key=True)
+    name = db.mapped_column(db.String, nullable=False)
+    email = db.mapped_column(db.String, unique=True)
 
     # Relationships
-    projects = relationship(
+    projects = db.relationship(
         "Project",
-        back_populates="users"
+        back_populates="owner"
     )
 
-    features = relationship(
+    features = db.relationship(
         "Feature",
         back_populates="users"
     )
 
-    comments = relationship(
+    comments = db.relationship(
         "Comment",
         back_populates="users"
     )
 
-    votes = relationship(
+    votes = db.relationship(
         "Vote",
         back_populates="users"
     )
 
 
-class Status(Base):
+class Status(db.Model):
     __tablename__ = 'stautses'
-    id = Column(Integer, primary_key=True)
-    title = Column(String, nullable=False, unique=True)
-    description = Column(String)
-    priority = Column(Integer)
+    id = db.mapped_column(db.Integer, primary_key=True)
+    title = db.mapped_column(db.String, nullable=False, unique=True)
+    description = db.mapped_column(db.String)
 
     # Relationships
-    features = relationship(
+    features = db.relationship(
         "Feature",
         back_populates="statuses"
         )
 
 
-class Type(Base):
+class Type(db.Model):
     __tablename__ = 'types'
-    id = Column(Integer, primary_key=True)
-    title = Column(String, nullable=False, unique=True)
-    description = Column(String)
+    id = db.mapped_column(db.Integer, primary_key=True)
+    title = db.mapped_column(db.String, nullable=False, unique=True)
+    description = db.mapped_column(db.String)
+    priority = db.mapped_column(db.Integer)
 
     # Relationships
-    features = relationship(
+    features = db.relationship(
         "Feature",
         back_populates="types"
         )
 
 
-class Project(Base):
+class Project(db.Model):
     __tablename__ = 'projects'
-    id = Column(Integer, primary_key=True)
-    title = Column(String, nullable=False, unique=True)
-    description = Column(String)
+    id = db.mapped_column(db.Integer, primary_key=True)
+    title = db.mapped_column(db.String, nullable=False, unique=True)
+    description = db.mapped_column(db.String)
 
     # Relationships
-    features = relationship(
+    features = db.relationship(
         "Feature",
-        back_populates="projects"
+        back_populates="projects",
+        cascade='all, delete-orphan'
         )
 
-    owner = relationship(
+    owner = db.relationship(
         "User",
-        back_populates="projects"
+        back_populates="owner"
     )
 
 
-class Feature(Base):
+class Feature(db.Model):
     __tablename__ = 'features'
-    id = Column(Integer, primary_key=True)
-    title = Column(String, nullable=False)
-    description = Column(String)
-    submitted_by = Column(Integer, ForeignKey("users.id"), nullable=False)
-    type = Column(Integer, ForeignKey("types.id"), nullable=False)
+    id = db.mapped_column(db.Integer, primary_key=True)
+    title = db.mapped_column(db.String, nullable=False)
+    description = db.mapped_column(db.String)
+    submitted_by = db.mapped_column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    type = db.mapped_column(db.Integer, db.ForeignKey("types.id"), nullable=False)
 
     # Relationships
-    projects = relationship(
+    projects = db.relationship(
         "Project",
         back_populates="features"
         )
 
-    statuses = relationship(
+    statuses = db.relationship(
         "Status",
         back_populates="features"
         )
 
-    types = relationship(
+    types = db.relationship(
         "Type",
         back_populates="features"
         )
 
-    comments = relationship(
+    comments = db.relationship(
         "Comment",
-        back_populates="features"
+        back_populates="features",
+        cascade='all, delete-orphan'
         )
 
-    votes = relationship(
+    votes = db.relationship(
         "Vote",
-        back_populates="features"
+        back_populates="features",
+        cascade='all, delete-orphan'
         )
 
-    users = relationship(
+    users = db.relationship(
         "User",
         back_populates="features"
         )
 
 
-class Comment(Base):
+class Comment(db.Model):
     __tablename__ = 'comments'
-    id = Column(Integer, primary_key=True)
-    owner = Column(Integer, ForeignKey("users.id"), nullable=False)
-    comment = Column(String)
-    date_submitted = Column(Date, nullable=False)
-    comment_assigned = Column(Integer, ForeignKey("features.id"))
+    id = db.mapped_column(db.Integer, primary_key=True)
+    owner = db.mapped_column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    comment = db.mapped_column(db.String)
+    date_submitted = db.mapped_column(db.Date, nullable=False)
+    comment_assigned = db.mapped_column(db.Integer, db.ForeignKey("features.id"))
 
     # relationships
-    features = relationship(
+    features = db.relationship(
         "Feature",
         back_populates="comments"
         )
 
-    users = relationship(
+    users = db.relationship(
         "User",
         back_populates="comments"
         )
 
 
-class Vote(Base):
+class Vote(db.Model):
     __tablename__ = 'votes'
-    id = Column(Integer, primary_key=True)
-    feature = Column(Integer, ForeignKey("features.id"))
-    date_submitted = Column(Date, nullable=False)
+    id = db.mapped_column(db.Integer, primary_key=True)
+    feature = db.mapped_column(db.Integer, db.ForeignKey("features.id"))
+    date_submitted = db.mapped_column(date, nullable=False)
 
     # relationships
-    features = relationship(
+    features = db.relationship(
         "Feature",
         back_populates="votes"
     )
 
-    users = relationship(
+    users = db.relationship(
         "User",
         back_populates="votes"
     )
+
+
+def seed_data():
+    projects = []
+    projects.append(Project(title="Step Sequencer", description="Object to look after Step sequences for manufacturing processes"))
+    projects.append(Project(title="Electric Gripper", description="Object to abstract electric gripper functions"))
+    projects.append(Project(title="datalogger", description="object and convenience functions to record process data for debug."))
+    projects.append(Project(title="tracking", description="library of functions to manage product tracking in the machine"))
+
+    statuses = []
+    statuses.append(title="Proposed", description="Suggested Feature, not accepted or guaranteed to be implemented or confirmed")
+    statuses.append(title="Accepted", description="Either confirmed for an open item or but, or verified as a feature to be implemented")
+    statuses.append(title="Rejected", description="No going to be implemented")
+    statuses.append(title="In Progress", description="Currently in development or being implemented into a future release")
+    statuses.append(title="Maturing", description="has been implemented but is either in testing or monitoring to verify success")
+    statuses.append(title="Complete", description="Complete")
+    statuses.append(title="Abandoned", description="Was in progress but decisions have been made that this is no longer going forward.")
+    statuses.append(title="Removed", description="Was implemented but failed testing or issues hightligted during maturing")
+
+    types = []
+    types.append(title="New Feature", description="something completely new to be added to the project", priority="3")
+    types.append(title="improvement", description="an update to a project that makes it work better within the exiting functionality", priority="3")
+    types.append(title="Open Item", description="Something that has been identified as a possible issue that may need to be closed", priority="2")
+    types.append(title="Critical", description="Needs to be updated now", priority="1")
+    types.append(title="aesthetic", description="No functionality updtates but making the system prettier and more visually appealing", priority="5")

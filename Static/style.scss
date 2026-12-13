@@ -9,7 +9,7 @@ $accent2: #E6B800;
 $structural: #525F70;
 
 $textFont: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-$prettyTextFont: '"JetBrains Mono", monospace';
+$prettyTextFont: "JetBrains Mono", monospace;
 
 @font-face {
   font-family: "OpenMono";
@@ -42,4 +42,8 @@ body{
     font-family: $textFont;
     color: $text_norm;
     background: $surface;
+}
+
+h1{
+    font-family: $prettyTextFont;
 }
