@@ -1,4 +1,3 @@
-from datetime import date
 from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
@@ -73,6 +72,7 @@ class Project(db.Model):
     id = db.mapped_column(db.Integer, primary_key=True)
     title = db.mapped_column(db.String, nullable=False, unique=True)
     description = db.mapped_column(db.String)
+    projectOwner = db.mapped_column(db.Integer, db.ForeignKey("users.id"))
 
     # Relationships
     features = db.relationship(
@@ -94,6 +94,7 @@ class Feature(db.Model):
     description = db.mapped_column(db.String)
     submitted_by = db.mapped_column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     type = db.mapped_column(db.Integer, db.ForeignKey("types.id"), nullable=False)
+    status = db.mapped_column(db.Integer, db.ForeignKey("statuses.id"), nullable=False)
 
     # Relationships
     projects = db.relationship(
@@ -153,7 +154,10 @@ class Vote(db.Model):
     __tablename__ = 'votes'
     id = db.mapped_column(db.Integer, primary_key=True)
     feature = db.mapped_column(db.Integer, db.ForeignKey("features.id"))
-    date_submitted = db.mapped_column(date, nullable=False)
+    date_submitted = db.mapped_column(db.Date, nullable=False)
+    owner = db.mapped_column(db.Integer, db.ForeignKey("users.id"))
+    feature = db.mapped_column(db.Integer, db.ForeignKey("feature.id"))
+        
 
     # relationships
     features = db.relationship(
@@ -168,25 +172,31 @@ class Vote(db.Model):
 
 
 def seed_data():
+
+    users = [] 
+    users.append(User(name="Alan", email="alan.curley@example.com"))
+
     projects = []
-    projects.append(Project(title="Step Sequencer", description="Object to look after Step sequences for manufacturing processes"))
-    projects.append(Project(title="Electric Gripper", description="Object to abstract electric gripper functions"))
-    projects.append(Project(title="datalogger", description="object and convenience functions to record process data for debug."))
-    projects.append(Project(title="tracking", description="library of functions to manage product tracking in the machine"))
+    projects.append(Project(title="Step Sequencer", description="Object to look after Step sequences for manufacturing processes", projectOwner=users[0]))
+    projects.append(Project(title="Electric Gripper", description="Object to abstract electric gripper functions", projectOwner=users[0]))
+    projects.append(Project(title="datalogger", description="object and convenience functions to record process data for debug.", projectOwner=users[0]))
+    projects.append(Project(title="tracking", description="library of functions to manage product tracking in the machine", projectOwner=users[0]))
 
     statuses = []
-    statuses.append(title="Proposed", description="Suggested Feature, not accepted or guaranteed to be implemented or confirmed")
-    statuses.append(title="Accepted", description="Either confirmed for an open item or but, or verified as a feature to be implemented")
-    statuses.append(title="Rejected", description="No going to be implemented")
-    statuses.append(title="In Progress", description="Currently in development or being implemented into a future release")
-    statuses.append(title="Maturing", description="has been implemented but is either in testing or monitoring to verify success")
-    statuses.append(title="Complete", description="Complete")
-    statuses.append(title="Abandoned", description="Was in progress but decisions have been made that this is no longer going forward.")
-    statuses.append(title="Removed", description="Was implemented but failed testing or issues hightligted during maturing")
+    statuses.append(Status(title="Proposed", description="Suggested Feature, not accepted or guaranteed to be implemented or confirmed"))
+    statuses.append(Status(title="Accepted", description="Either confirmed for an open item or but, or verified as a feature to be implemented"))
+    statuses.append(Status(title="Rejected", description="No going to be implemented"))
+    statuses.append(Status(title="In Progress", description="Currently in development or being implemented into a future release"))
+    statuses.append(Status(title="Maturing", description="has been implemented but is either in testing or monitoring to verify success"))
+    statuses.append(Status(title="Complete", description="Complete"))
+    statuses.append(Status(title="Abandoned", description="Was in progress but decisions have been made that this is no longer going forward."))
+    statuses.append(Status(title="Removed", description="Was implemented but failed testing or issues hightligted during maturing"))
 
     types = []
-    types.append(title="New Feature", description="something completely new to be added to the project", priority="3")
-    types.append(title="improvement", description="an update to a project that makes it work better within the exiting functionality", priority="3")
-    types.append(title="Open Item", description="Something that has been identified as a possible issue that may need to be closed", priority="2")
-    types.append(title="Critical", description="Needs to be updated now", priority="1")
-    types.append(title="aesthetic", description="No functionality updtates but making the system prettier and more visually appealing", priority="5")
+    types.append(Type(title="New Feature", description="something completely new to be added to the project", priority="3"))
+    types.append(Type(title="improvement", description="an update to a project that makes it work better within the exiting functionality", priority="3"))
+    types.append(Type(title="Open Item", description="Something that has been identified as a possible issue that may need to be closed", priority="2"))
+    types.append(Type(title="Critical", description="Needs to be updated now", priority="1"))
+    types.append(Type(title="aesthetic", description="No functionality updtates but making the system prettier and more visually appealing", priority="5"))
+
+    print("Seed Data complete")
