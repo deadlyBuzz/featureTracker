@@ -9,15 +9,24 @@
 <body>
     <nav>
         <ul>
-            <li><a href="#">Home</a></li>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
             <li><a href="#">Projects</a></li>
-            <li><a href="#">Features</a></li>
+            <li><a href="{{ url_for('allFeatures')}}">Features</a></li>
             <li><a href="#">About</a></li>
         </ul>
+        <form name="userLogonForm" action="{{url_for('setUser')}}" method="post">
+            <label for="userLogon">User</label>
+            {% if 'currentUser' in session %}
+                {{ session.currentUser }}<span>@example.com</span> Logged in.
+                <input type="text" name="userLogon" id="userLogon" placeholder="">
+                <button type="submit" value="off">Log off</button>
+            {% else %}
+                <!--input type="text" name="userLogon" id="userLogon"><span>@example.com</span-->
+                <button type="submit" value="on">Log on</button>
+            {% endif %}
+        </form>
     </nav>
     <h1>Feature Tracker</h1>
-    <nav>
-    </nav>
     <hr>
     <main>{% block content%}<h1>Default Content</h1>{% endblock %}
     </main>
