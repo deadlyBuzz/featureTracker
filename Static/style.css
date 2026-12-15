@@ -25,10 +25,35 @@
 }
 body {
   font-family: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  color: #F9FAFB;
+  color: #E2E8F0;
   background: #161B22;
 }
 
 h1 {
   font-family: "JetBrains Mono", monospace;
+}
+
+.featureCard {
+  background: #161B22;
+  border: 1px solid #525F70;
+  border-radius: 5px;
+  color: #E2E8F0;
+  padding: 1rem;
+  padding-top: 0.5rem;
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.featureCard header {
+  border-bottom: 2px solid #525F70;
+  font-weight: bold;
+  color: #E6B800;
+}
+
+.featureCard button {
+  background: #FFD400;
+  color: #161B22;
+  border: 1px solid #E6B800;
+  padding: 3px;
+  border-radius: 5px;
 }/*# sourceMappingURL=style.css.map */

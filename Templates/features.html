@@ -6,7 +6,21 @@
       <h2>Features</h2>
       <ul>
       {% for feature in features %}
-        <li>{{ feature.title}}</li>
+        <li>
+            <div class="featureCard">
+                <header><h2>{{ feature.title}}</h2></header>
+                <h3>Project</h3>
+                <p>{{ feature.projects.title }}</p>
+                <h3>Description:</h3>
+                <p>{{ feature.description }}</p>
+                <div class="featureControls">
+                    <span class="featureBadge">Status</span>
+                    <span class="featureBadge">Type</span>
+                    <span class="featureBadge">Votes</span>
+                    <button type="button">Vote</button>
+                </div>
+            </div>
+        </li>
       {% else %}
       <li>No features found</li>
       {% endfor %}

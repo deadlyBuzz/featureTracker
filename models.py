@@ -72,10 +72,25 @@ class Feature(db.Model):
     id = db.mapped_column(db.Integer, primary_key=True)
     title = db.mapped_column(db.String, nullable=False)
     description = db.mapped_column(db.String)
-    status = db.mapped_column(db.Integer, db.ForeignKey("statuses.id"), nullable=False)
-    submitted_by = db.mapped_column(db.Integer, db.ForeignKey("users.id"), nullable=False)
-    type = db.mapped_column(db.Integer, db.ForeignKey("types.id"), nullable=False)
-    project = db.mapped_column(db.Integer, db.ForeignKey("projects.id"), nullable=False)
+    status = db.mapped_column(
+        db.Integer,
+        db.ForeignKey("statuses.id"),
+        nullable=False
+        )
+    submitted_by = db.mapped_column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+        )
+    type = db.mapped_column(
+        db.Integer,
+        db.ForeignKey("types.id"),
+        nullable=False)
+    project = db.mapped_column(
+        db.Integer,
+        db.ForeignKey("projects.id"),
+        nullable=False
+        )
 
     # Relationships
     projects = db.relationship(
@@ -108,10 +123,17 @@ class Feature(db.Model):
 class Comment(db.Model):
     __tablename__ = 'comments'
     id = db.mapped_column(db.Integer, primary_key=True)
-    owner = db.mapped_column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    owner = db.mapped_column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+        )
     comment = db.mapped_column(db.String)
     date_submitted = db.mapped_column(db.Date, nullable=False)
-    comment_assigned = db.mapped_column(db.Integer, db.ForeignKey("features.id"))
+    comment_assigned = db.mapped_column(
+        db.Integer,
+        db.ForeignKey("features.id")
+        )
 
     # relationships
     features = db.relationship(
@@ -158,14 +180,30 @@ def seed_data():
     # db.session.add(firstUser)
     # db.session.flush()
 
-    # db.session.add(Status(title="Proposed", description="Suggested Feature, not accepted or guaranteed to be implemented or confirmed"))
-    # db.session.add(Status(title="Accepted", description="Either confirmed for an open item or but, or verified as a feature to be implemented"))
-    # db.session.add(Status(title="Rejected", description="No going to be implemented"))
-    # db.session.add(Status(title="In Progress", description="Currently in development or being implemented into a future release"))
-    # db.session.add(Status(title="Maturing", description="has been implemented but is either in testing or monitoring to verify success"))
-    # db.session.add(Status(title="Complete", description="Complete"))
-    # db.session.add(Status(title="Abandoned", description="Was in progress but decisions have been made that this is no longer going forward."))
-    # db.session.add(Status(title="Removed", description="Was implemented but failed testing or issues hightligted during maturing"))
+    # db.session.add(Status(
+    #   title="Proposed",
+    #   description="Suggested Feature, not accepted or guaranteed to be implemented or confirmed"))
+    # db.session.add(Status(
+    #   title="Accepted",
+    #   description="Either confirmed for an open item or but, or verified as a feature to be implemented"))
+    # db.session.add(Status(
+    #   title="Rejected",
+    #   description="No going to be implemented"))
+    # db.session.add(Status(
+    #   title="In Progress",
+    #   description="Currently in development or being implemented into a future release"))
+    # db.session.add(Status(
+    #   title="Maturing",
+    #   description="has been implemented but is either in testing or monitoring to verify success"))
+    # db.session.add(Status(
+    #   title="Complete",
+    #   description="Complete"))
+    # db.session.add(Status(
+    #   title="Abandoned",
+    #   description="Was in progress but decisions have been made that this is no longer going forward."))
+    # db.session.add(Status(
+    #   title="Removed",
+    #   description="Was implemented but failed testing or issues hightligted during maturing"))
 
     # db.session.flush()
 

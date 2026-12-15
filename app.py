@@ -1,6 +1,6 @@
 import os
 from flask import Flask, render_template, request, redirect, url_for, session
-from models import seed_data, Comment, Project, Feature, User, db, Type, Status
+from models import Project, Feature, User, db, Type, Status
 
 
 app = Flask(__name__)
@@ -8,12 +8,16 @@ app.secret_key = 'temp'
 
 if app.debug:
     # Locally, fall back to a SQLite file in the instance/ folder
-    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///features.db')
+    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
+        'DATABASE_URL',
+        'sqlite:///features.db'
+        )
 else:
     # When deployed, the database must be set explicitly
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ['DATABASE_URL']
 
-# Check each database connection before using it, as cloud databases close idle ones
+# Check each database connection before using it, as cloud databases
+# close idle ones
 app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {'pool_pre_ping': True}
 
 db.init_app(app)  # Connect the SQLAlchemy db object with the Flask app
@@ -24,16 +28,15 @@ with app.app_context():
 
 @app.route("/", methods=['GET'])
 def home():
-    #seed_data()
     return render_template("home.html")
+
 
 @app.route("/", methods=['POST'])
 def setUser():
     session['currentUser'] = request.form['userLogon']
-    print(f"User: { session['currentUser']}")
+    print(f"User: {session['currentUser']}")
     features = Feature.query.all()
     return render_template('features.html', features=features)
-
 
 
 @app.route("/features")
@@ -47,7 +50,12 @@ def newFeature():
     projects = Project.query.all()
     statuses = Status.query.all()
     types = Type.query.all()
-    return render_template("new-feature.html", projects=projects, statuses=statuses, types=types)
+    return render_template(
+        "new-feature.html",
+        projects=projects,
+        statuses=statuses,
+        types=types
+        )
 
 
 @app.route("/features/new", methods=['POST'])
@@ -58,10 +66,12 @@ def addFeature():
         description=request.form['descriptionInput'],
         status=request.form['statusSelect'],
         type=request.form['typeSelect'],
-        submitted_by=User.query.first_or_404(db.select(User).filter_by(name=session['currentUser'])).id
+        submitted_by=User.query.first_or_404(
+            db.select(User).filter_by(
+                name=session['currentUser'])).id
     ))
     db.session.commit()
-    return redirect(url_for('allFeatures'))   
+    return redirect(url_for('allFeatures'))
 
 
 if __name__ == "__main__":

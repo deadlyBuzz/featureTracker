@@ -2,11 +2,13 @@
 
 $bg_colour: #0D131A;
 $surface: #161B22;
-$text_norm: #F9FAFB;
+$text_norm: #E2E8F0;
 $text_muted: #A0AEC0;
-$accent1: #FFD400;
-$accent2: #E6B800;
+$action: #FFD400;
+$action2: #E6B800;
 $structural: #525F70;
+
+$cardRadius: 5px;
 
 $textFont: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 $prettyTextFont: "JetBrains Mono", monospace;
@@ -46,4 +48,29 @@ body{
 
 h1{
     font-family: $prettyTextFont;
+}
+
+.featureCard{
+  background: $surface;
+  border: 1px solid $structural;
+  border-radius: $cardRadius;
+  color: $text_norm;
+  padding: 1rem;
+  padding-top: 0.5rem;
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.featureCard header{
+  border-bottom: 2px solid $structural;
+  font-weight: bold;
+  color: $action2;
+}
+
+.featureCard button{
+  background: $action;
+  color: $surface;
+  border: 1px solid $action2;
+  padding: 3px;
+  border-radius: 5px;
 }
