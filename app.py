@@ -1,6 +1,6 @@
 import os
 from flask import Flask, render_template
-from models import seed_data, Comment, Project, Feature, User, db
+from models import seed_data, Comment, Project, Feature, User, db, Type, Status
 
 
 app = Flask(__name__)
@@ -26,6 +26,20 @@ with app.app_context():
 def home():
     seed_data()
     return render_template("home.html")
+
+
+@app.route("/features")
+def allFeatures():
+    features = Feature.query.all()
+    return render_template('features.html', features=features)
+
+
+@app.route("/features/new")
+def newFeature():
+    projects = Project.query.all()
+    statuses = Status.query.all()
+    types = Type.query.all()
+    return render_template("new-feature.html", projects=projects, statuses=statuses, types=types)
 
 
 if __name__ == "__main__":

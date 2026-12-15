@@ -158,11 +158,6 @@ def seed_data():
     # db.session.add(firstUser)
     # db.session.flush()
 
-    # db.session.add(Project(title="Step Sequencer", description="Object to look after Step sequences for manufacturing processes", projectOwner=firstUser.id))
-    # db.session.add(Project(title="Electric Gripper", description="Object to abstract electric gripper functions", projectOwner=firstUser.id))
-    # db.session.add(Project(title="datalogger", description="object and convenience functions to record process data for debug.", projectOwner=firstUser.id))
-    # db.session.add(Project(title="tracking", description="library of functions to manage product tracking in the machine", projectOwner=firstUser.id))
-
     # db.session.add(Status(title="Proposed", description="Suggested Feature, not accepted or guaranteed to be implemented or confirmed"))
     # db.session.add(Status(title="Accepted", description="Either confirmed for an open item or but, or verified as a feature to be implemented"))
     # db.session.add(Status(title="Rejected", description="No going to be implemented"))
@@ -172,11 +167,20 @@ def seed_data():
     # db.session.add(Status(title="Abandoned", description="Was in progress but decisions have been made that this is no longer going forward."))
     # db.session.add(Status(title="Removed", description="Was implemented but failed testing or issues hightligted during maturing"))
 
+    # db.session.flush()
+
     # db.session.add(Type(title="New Feature", description="something completely new to be added to the project", priority="3"))
     # db.session.add(Type(title="improvement", description="an update to a project that makes it work better within the exiting functionality", priority="3"))
     # db.session.add(Type(title="Open Item", description="Something that has been identified as a possible issue that may need to be closed", priority="2"))
     # db.session.add(Type(title="Critical", description="Needs to be updated now", priority="1"))
     # db.session.add(Type(title="aesthetic", description="No functionality updtates but making the system prettier and more visually appealing", priority="5"))
+
+    # db.session.flush()
+
+    # db.session.add(Project(title="Step Sequencer", description="Object to look after Step sequences for manufacturing processes", projectOwner=firstUser.id))
+    # db.session.add(Project(title="Electric Gripper", description="Object to abstract electric gripper functions", projectOwner=firstUser.id))
+    # db.session.add(Project(title="datalogger", description="object and convenience functions to record process data for debug.", projectOwner=firstUser.id))
+    # db.session.add(Project(title="tracking", description="library of functions to manage product tracking in the machine", projectOwner=firstUser.id))
 
     # db.session.commit()
 

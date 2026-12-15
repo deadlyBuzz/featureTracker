@@ -1,0 +1,41 @@
+{% extends "base.html" %} {% block title %}Home Page{% endblock %}
+{% block content %}
+<h1>Features</h1>
+<section>
+    <h1>New Feature</h1>
+    <form action="" method="post">
+        <div>
+            <label for="projectSelect"></label>
+            <select name="projectSelect" id="projectSelect">
+                {% for project in projects %}
+                    <option value="{{ project.id}}">{{ project.title}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="titleInput">Feature Title</label>
+            <input type="text" name="titleInput" id="titleInput" placeholder="&lt;enter the feature title here&gt;">
+        </div>
+        <div>
+            <label for="descriptionInput">Feature Description</label>
+            <input type="text" name="descriptionInput" id="descriptionInput" placeholder="&lt;enter feature description here&gt;">
+        </div>
+        <div><label for="statusSelect">Status:</label>
+            <select name="statusSelect" id="statusSelect">
+                {% for status in statuses %}
+                    <option value="{{ status.id }}">{{ status.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div><label for="typeSelect">Type: </label>
+            <select name="typeSelect" id="typeSelect">
+                {% for type in types %}
+                    <option value="{{ type.id }}">{{ type.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit">Create Feature</button>
+    </form>
+</section>
+
+{% endblock %}
