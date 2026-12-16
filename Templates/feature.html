@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% block title %}Home Page{% endblock %}
+{% block content %}
+<h1>Feature Display</h1>
+<section>
+    <div class="featureCard">
+        <h2>Feature</h2>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+        <h2>Project</h2>
+        <h3>{{ feature.projects.title}}</h3>
+        <p>{{ feature.projects.description}}</p>
+        <p>Submitted By: <span>{{ feature.users.name }}</span></p>
+        <div class="featureControls">
+            <span class="featureBadge">Status</span>
+            <span class="featureBadge">Type</span>
+            <span class="featureBadge">Votes</span>
+            <form action="{{ url_for('featureInteraction', feature_id=feature.id)}}" method="post">
+                <button type="button" name="voteButton">Vote</button>
+                <button type="submit" name="commentButton">Comment</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

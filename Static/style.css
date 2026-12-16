@@ -33,6 +33,13 @@ h1 {
   font-family: "JetBrains Mono", monospace;
 }
 
+.headerLink {
+  font-family: "JetBrains Mono", monospace;
+  color: #FFD400;
+  font-weight: bold;
+  text-decoration: none;
+}
+
 .featureCard {
   background: #161B22;
   border: 1px solid #525F70;
@@ -42,6 +49,7 @@ h1 {
   padding-top: 0.5rem;
   max-width: 400px;
   margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(255, 212, 0, 0.5019607843);
 }
 
 .featureCard header {
@@ -56,4 +64,17 @@ h1 {
   border: 1px solid #E6B800;
   padding: 3px;
   border-radius: 5px;
+}
+
+.featureBadge {
+  background: #A0AEC0;
+  color: #161B22;
+  border: none;
+  border-radius: 5px;
+  padding: 3px;
+}
+
+.notes {
+  font-weight: 300;
+  color: #A0AEC0;
 }/*# sourceMappingURL=style.css.map */

@@ -1,6 +1,7 @@
 import os
 from flask import Flask, render_template, request, redirect, url_for, session
-from models import Project, Feature, User, db, Type, Status
+from models import Project, Feature, User, db, Type, Status, Comment
+from datetime import datetime, timedelta
 
 
 app = Flask(__name__)
@@ -72,6 +73,39 @@ def addFeature():
     ))
     db.session.commit()
     return redirect(url_for('allFeatures'))
+
+
+@app.route('/features/feature/<int:feature_id>', methods=['GET'])
+def showFeature(feature_id):
+    feature = db.get_or_404(Feature, feature_id)
+    return render_template('feature.html', feature=feature)
+
+
+@app.route('/features/feature/<int:feature_id>', methods=['POST'])
+def featureInteraction(feature_id):
+    # voteButtonVal = request.form.get('voteButton')
+    commentButtonVal = request.form.get('commentButton')
+    print(f"Comment Button {request.form.get('commentButton')}")
+    feature = db.get_or_404(Feature, feature_id)
+    if (commentButtonVal is not None):
+        return render_template('newComment.html', feature=feature)
+    return render_template('feature.html', feature=feature)
+
+
+@app.route('/features/feature/<int:feature_id>/newComment')
+def addComment(feature_id):
+    feature = db.get_or_404(Feature, feature_id)
+    db.session.add(Comment(
+        title=request.form['commentTitle'],
+        comment=request.form['commentText'],
+        date_submitted=datetime.today(),
+        comment_assigned=User.query.first_or_404(
+            db.select(User).filter_by(
+                name=session['currentUser'])).id,
+        features=feature
+    ))
+    db.session.commit()
+    return redirect(url_for('showFeature', feature_id=feature_id))
 
 
 if __name__ == "__main__":

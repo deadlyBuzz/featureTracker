@@ -1,0 +1,15 @@
+{% extends "base.html" %} {% block title %}Home Page{% endblock %}
+{% block content %}
+<h1>Add Comment to Feature</h1>
+<form action="">
+    <div class="featureCard">
+        <h2>{{ feature.title }}</h2>
+        <p>{{ feature.description }}</p>
+        <label for="commentTitle">Comment Title</label>
+        <input type="text" name="commentTitle" id="commentTitle">
+        <label for="commentText">Comment</label>
+        <input type="text" name="commentText" id="commentText">
+        <button type="submit">Add Comment</button>
+    </div>
+</form>
+{% endblock %}

@@ -3,12 +3,15 @@
 <h1>Features</h1>
 <section>
     <!--  Controls Section - add filters etc.-->
-      <h2>Features</h2>
+      <h2>Feature List</h2>
+      <p class="notes">Click on the card header to view the feature</p>
       <ul>
       {% for feature in features %}
         <li>
             <div class="featureCard">
-                <header><h2>{{ feature.title}}</h2></header>
+                <header><h2><a href="{{ url_for('showFeature', feature_id=feature.id)}}" class="headerLink">
+                    {{ feature.title}}
+                </a></h2></header>
                 <h3>Project</h3>
                 <p>{{ feature.projects.title }}</p>
                 <h3>Description:</h3>
@@ -17,7 +20,6 @@
                     <span class="featureBadge">Status</span>
                     <span class="featureBadge">Type</span>
                     <span class="featureBadge">Votes</span>
-                    <button type="button">Vote</button>
                 </div>
             </div>
         </li>

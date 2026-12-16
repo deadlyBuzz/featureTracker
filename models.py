@@ -129,6 +129,7 @@ class Comment(db.Model):
         nullable=False
         )
     comment = db.mapped_column(db.String)
+    title = db.mapped_column(db.String)
     date_submitted = db.mapped_column(db.Date, nullable=False)
     comment_assigned = db.mapped_column(
         db.Integer,
