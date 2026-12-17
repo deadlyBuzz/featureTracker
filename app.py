@@ -88,18 +88,22 @@ def featureInteraction(feature_id):
     print(f"Comment Button {request.form.get('commentButton')}")
     feature = db.get_or_404(Feature, feature_id)
     if (commentButtonVal is not None):
-        return render_template('newComment.html', feature=feature)
+        return redirect(url_for('addComment', feature_id=feature.id))
     return render_template('feature.html', feature=feature)
 
 
-@app.route('/features/feature/<int:feature_id>/newComment')
+@app.route('/features/feature/<int:feature_id>/newComment', methods=['POST', 'GET'])
 def addComment(feature_id):
     feature = db.get_or_404(Feature, feature_id)
+
+    if request.method == 'GET':
+        return render_template('newComment.html', feature=feature)
+
     db.session.add(Comment(
-        title=request.form['commentTitle'],
-        comment=request.form['commentText'],
+        title=request.form.get('commentTitle'),
+        comment=request.form.get('commentText'),
         date_submitted=datetime.today(),
-        comment_assigned=User.query.first_or_404(
+        owner=User.query.first_or_404(
             db.select(User).filter_by(
                 name=session['currentUser'])).id,
         features=feature
