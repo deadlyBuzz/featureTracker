@@ -3,12 +3,20 @@
 <h1>Add Comment to Feature</h1>
 <form method="POST">
     <div class="featureCard">
-        <h2>{{ feature.title }}</h2>
+        <p>Feature:</p>
+        <h4>{{ feature.title }}</h4>
+        <p>Description:</p>
         <p>{{ feature.description }}</p>
-        <label for="commentTitle">Comment Title</label>
-        <input type="text" name="commentTitle" id="commentTitle">
-        <label for="commentText">Comment</label>
-        <input type="text" name="commentText" id="commentText">
+        <div class="inputGroup">
+            <label for="commentTitle">Comment Title</label>
+            <input type="text" name="commentTitle" id="commentTitle">
+            <small>A Small one-line summary of the comment</small>
+        </div>
+        <div class="inputGroup">
+            <label for="commentText">Comment</label>
+            <textarea name="commentText" id="commentText" rows="5"></textarea>
+            <small>Enter the comment for the feature</small>
+        </div>
         <button type="submit">Add Comment</button>
     </div>
 </form>

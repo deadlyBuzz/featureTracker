@@ -8,15 +8,20 @@ A List of things to do for this project to record what's left.
     > (Javascript?)
 
 ## Comment
-- [ ] Get the comment launch working
+- [X] Get the comment launch working
 - [ ] Add the comment display to the card
-- [ ] Pretty up the new comment card
+- [X] Pretty up the new comment card
 
 ## Overall Tasks
 - [ ] Add the Hover to the card.
 - [ ] Update the 'Secret key'
 - [ ] Address [SQLAlchemy][1] console warnings
 - [ ] Add Validation to forms (New Feature, new Comment etc.)
+- [ ] Add comments to each function and class
+- [ ] Add `__repr__` function to each class.
+- [X] Check why it is showing a failed GET for the font, though it's displaying ok.
+    > Done - the refrences weren't absolute.
+- [ ] Complete the styling for the Navbar.  Keep it simple.
 
 ## Deployment
 - [ ] Host Database in Neon
@@ -25,6 +30,8 @@ A List of things to do for this project to record what's left.
 ## Writeup
 - [ ] Add Readme
 - [ ] Include issues with the relationships and table name.
+- [ ] Include DB Drop using DBBrowser for database sync.
+- [ ] Include 
 
 
 [1]: SQL Alchemy Warnings:

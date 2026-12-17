@@ -15,26 +15,8 @@ $prettyTextFont: "JetBrains Mono", monospace;
 
 @font-face {
   font-family: "OpenMono";
-  src: url("../fonts/OpenMono-Regular.woff2") format("woff2");
+  src: url("/fonts/OpenMono-Regular.woff2") format("woff2");
   font-weight: 400;
-  font-stretch: 100%;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "OpenMono";
-  src: url("../fonts/OpenMono-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-stretch: 100%;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "OpenMono";
-  src: url("../fonts/OpenMono-Bold.woff2") format("woff2");
-  font-weight: 700;
   font-stretch: 100%;
   font-style: normal;
   font-display: swap;
@@ -44,6 +26,7 @@ body{
     font-family: $textFont;
     color: $text_norm;
     background: $surface;
+    background-image: url("../images/Gemini_Generated_background.png");
 }
 
 h1{
@@ -81,6 +64,7 @@ h1{
   border: 1px solid $action2;
   padding: 3px;
   border-radius: 5px;
+  margin: 12px;
 }
 
 .featureBadge{
@@ -94,4 +78,29 @@ h1{
 .notes{
   font-weight: 300;
   color: $text_muted;
+}
+
+.inputGroup{
+  display:flex;
+  flex-direction: column;
+}
+
+.inputGroup label{
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.inputGroup input{
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.inputGroup textArea{
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.inputGroup small{
+  color: $text_muted;
+  font-style: italic;
 }
