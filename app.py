@@ -34,8 +34,19 @@ def home():
 
 @app.route("/", methods=['POST'])
 def setUser():
-    session['currentUser'] = request.form['userLogon']
-    print(f"User: {session['currentUser']}")
+    if session['currentUser'] != "":
+        print(f"Logging out user {session['currentUser']}")
+        session['currentUser'] = ""
+    else:
+        userName = request.form['userLogon']
+        session['currentUser'] = userName
+        print(f"User: {session['currentUser']}")
+        currentUser = db.session.query(User).filter_by(name=userName).first()
+        print(f"current user: {userName} - {currentUser}")
+        if currentUser is None:
+            db.session.add(User(name=userName, email=f"{userName}@example.com"))
+            db.session.commit()
+
     features = Feature.query.all()
     return render_template('features.html', features=features)
 

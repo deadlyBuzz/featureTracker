@@ -21,4 +21,17 @@
         </div>
     </div>
 </section>
+<section>
+    <h2>Comments</h2>
+    {% for comment in feature.comments %}
+        <div class="commentCard">
+            <h3>{{comment.title}}</h3>
+            <p>{{comment.comment}}</p>
+            <p>Submitted by {{ comment.users.name }} {{comment.date_submitted}}</p>
+        </div>
+    {% else %}
+    <p>No comments for feature "{{ feature.title }}" yet</p>
+    {% endfor %}
+
+</section>
 {% endblock %}
