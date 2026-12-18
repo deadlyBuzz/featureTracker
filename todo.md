@@ -6,8 +6,9 @@ A List of things to do for this project to record what's left.
 - [ ] Add validation to use entry
 - [X] Update the script for [Log On] and [Log Off] button / display
     > (Javascript?)
-    !!! Done
-    > Got the display working from a Python standpoint.
+
+  > [!Done]
+  > Got the display working from a Python standpoint.
 
 ## Comment
 - [X] Get the comment launch working
@@ -26,7 +27,10 @@ A List of things to do for this project to record what's left.
 - [ ] Add `__repr__` function to each class.
 - [X] Check why it is showing a failed GET for the font, though it's displaying ok.
     > Done - the refrences weren't absolute.
-- [ ] Complete the styling for the Navbar.  Keep it simple.
+- [X] Complete the styling for the Navbar.  Keep it simple.
+  > [!Done]
+  > Simple being the operative word.
+
 - [ ] Add Try/Throw/Catch error checking to classes
 
 ## Deployment

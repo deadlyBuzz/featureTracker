@@ -7,27 +7,33 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
 </head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="{{ url_for('home') }}">Home</a></li>
-            <li><a href="#">Projects</a></li>
-            <li><a href="{{ url_for('allFeatures')}}">Features</a></li>
-            <li><a href="#">About</a></li>
-        </ul>
-        <form name="userLogonForm" action="{{url_for('setUser')}}" method="post">
-            <label for="userLogon">User</label>
-            {% if 'currentUser' in session and session.currentUser != "" %}
-                <input type="text" name="userLogon" id="userLogon" value="{{ session.currentUser }}" readonly><span>@example.com</span> is logged in
-                <button type="submit" value="off">Log off</button>
-            {% else %}
-                <input type="text" name="userLogon" id="userLogon" placeholder=""><span>@example.com</span>
-                <button type="submit" value="on">Log on</button>
-            {% endif %}
-        </form>
-    </nav>
-    <h1>Feature Tracker</h1>
-    <hr>
-    <main>{% block content%}<h1>Default Content</h1>{% endblock %}
+    <header>
+        <nav>
+            <h1>Feature Tracker</h1>
+            <div class="navBar">
+                <ul class="navList">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="#">Projects</a></li>
+                    <li><a href="{{ url_for('allFeatures')}}">Features</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+                <form name="userLogonForm" action="{{url_for('setUser')}}" method="post">
+                    {% if 'currentUser' in session and session.currentUser != "" %}
+                    <label for="userLogon">User</label>
+                    <input type="text" name="userLogon" id="userLogon" value="{{ session.currentUser }}" readonly><span>@example.com</span> is logged in
+                    <button type="submit" value="off">Log off</button>
+                    {% else %}
+                    <label for="userLogon">Enter user name to log on</label>
+                    <input type="text" name="userLogon" id="userLogon" placeholder=""><span>@example.com</span>
+                    <button type="submit" value="on">Log on</button>
+                    {% endif %}
+                </form>
+            </div>
+        </nav>
+        <hr>
+    </header>
+    <main>
+        {% block content%}<h1>Default Content</h1>{% endblock %}
     </main>
 </body>
 </html>

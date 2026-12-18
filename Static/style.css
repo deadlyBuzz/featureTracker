@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 @font-face {
   font-family: "OpenMono";
-  src: url("fonts/OpenMono-Regular.woff2") format("woff2");
+  src: url("/fonts/OpenMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-stretch: 100%;
   font-style: normal;
@@ -13,7 +13,42 @@ body {
   background: #161B22;
   background-image: url("images/Gemini_Generated_background.png");
   background-size: cover;
+}
 
+nav {
+  padding: 1rem;
+  background-color: #161B22;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0rem;
+}
+
+.navBar {
+  display: flex;
+  flex-direction: column;
+  width: -moz-max-content;
+  width: max-content;
+}
+
+.navList {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+nav a {
+  color: #fff;
+  margin-right: 1rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+nav a:hover {
+  text-decoration: underline;
 }
 
 h1 {

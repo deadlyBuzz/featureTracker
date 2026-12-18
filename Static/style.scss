@@ -26,7 +26,43 @@ body{
     font-family: $textFont;
     color: $text_norm;
     background: $surface;
-    background-image: url("../images/Gemini_Generated_background.png");
+    background-image: url("images/Gemini_Generated_background.png");
+    background-size: cover;
+}
+
+nav {
+  padding: 1rem;
+  background-color: #161B22;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0rem;
+}
+
+.navBar{
+  display: flex;
+  flex-direction: column;
+  width:max-content;
+}
+
+.navList{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+nav a{
+    color: #fff;
+    margin-right: 1rem;
+    text-decoration:  none;
+    display: inline-block;
+}
+
+nav a:hover{
+    text-decoration: underline
 }
 
 h1{
