@@ -97,6 +97,23 @@ h1 {
   padding: 3px;
 }
 
+.commentCard {
+  background: rgb(48.7535714286, 59.8339285714, 75.3464285714);
+  border: 1px solid #525F70;
+  border-radius: 5px;
+  max-width: 300px;
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-bottom: 5px;
+}
+
+.commentCard h3 {
+  background: rgb(161, 128.8, 0);
+  padding: 5px;
+  border: 1px solid #E6B800;
+  border-radius: 3px;
+}
+
 .notes {
   font-weight: 300;
   color: #A0AEC0;

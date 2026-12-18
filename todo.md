@@ -12,7 +12,7 @@ A List of things to do for this project to record what's left.
 
 ## Comment
 - [X] Get the comment launch working
-- [ ] Add the comment display to the card
+- [X] Add the comment display to the card
 - [X] Pretty up the new comment card
 
 ## Votes
@@ -26,7 +26,9 @@ A List of things to do for this project to record what's left.
 - [ ] Add comments to each function and class
 - [ ] Add `__repr__` function to each class.
 - [X] Check why it is showing a failed GET for the font, though it's displaying ok.
-    > Done - the refrences weren't absolute.
+  > [!Done]
+  > the refrences weren't absolute.
+
 - [X] Complete the styling for the Navbar.  Keep it simple.
   > [!Done]
   > Simple being the operative word.

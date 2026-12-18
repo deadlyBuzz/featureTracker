@@ -1,3 +1,4 @@
+@use "sass:color";
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
 $bg_colour: #0D131A;
@@ -109,6 +110,23 @@ h1{
   border: none;
   border-radius: 5px;
   padding: 3px;
+}
+
+.commentCard{
+  background: color.scale($surface, $lightness: 15%);
+  border: 1px solid $structural;
+  border-radius: $cardRadius;
+  max-width: 300px;
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-bottom: 5px;
+}
+
+.commentCard h3{
+  background: color.scale($action2, $lightness: -30%);
+  padding: 5px;
+  border: 1px solid $action2;
+  border-radius: 3px;
 }
 
 .notes{
