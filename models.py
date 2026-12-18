@@ -20,20 +20,23 @@ class User(db.Model):
 
     # Relationships
     projects = db.relationship(
-        "Project"
+        "Project",
+        back_populates="owner"
     )
 
     features = db.relationship(
-        "Feature"
+        "Feature",
+        back_populates="users"
     )
 
     comments = db.relationship(
-        "Comment"
+        "Comment",
+        back_populates="users"
     )
 
-    # votes = db.relationship(
-    #     "Vote"
-    # )
+    votes = db.relationship(
+        "Vote"
+    )
 
 
 class Type(db.Model):
@@ -45,7 +48,8 @@ class Type(db.Model):
 
     # Relationships
     features = db.relationship(
-        "Feature"
+        "Feature",
+        back_populates="types"
         )
 
 
@@ -59,11 +63,13 @@ class Project(db.Model):
     # Relationships
     features = db.relationship(
         "Feature",
+        back_populates="projects",
         cascade='all, delete-orphan'
         )
 
     owner = db.relationship(
-        "User"
+        "User",
+        back_populates="projects"
     )
 
 
@@ -94,29 +100,35 @@ class Feature(db.Model):
 
     # Relationships
     projects = db.relationship(
-        "Project"
+        "Project",
+        back_populates="features"
         )
 
     statuses = db.relationship(
-        "Status"
+        "Status",
+        back_populates="features"
         )
 
     types = db.relationship(
-        "Type"
+        "Type",
+        back_populates="features"
         )
 
     comments = db.relationship(
         "Comment",
+        back_populates="features",
         cascade='all, delete-orphan'
         )
 
     votes = db.relationship(
         "Vote",
+        back_populates="features",
         cascade='all, delete-orphan'
         )
 
     users = db.relationship(
-        "User"
+        "User",
+        back_populates="features"
         )
 
 
@@ -138,11 +150,13 @@ class Comment(db.Model):
 
     # relationships
     features = db.relationship(
-        "Feature"
+        "Feature",
+        back_populates="comments"
         )
 
     users = db.relationship(
-        "User"
+        "User",
+        back_populates="comments"
         )
 
 
@@ -154,7 +168,8 @@ class Status(db.Model):
 
     # Relationships
     features = db.relationship(
-        "Feature"
+        "Feature",
+        back_populates="statuses"
         )
 
 
@@ -167,11 +182,13 @@ class Vote(db.Model):
 
     # relationships
     features = db.relationship(
-        "Feature"
+        "Feature", 
+        back_populates="votes"
     )
 
     users = db.relationship(
-        "User"
+        "User",
+        back_populates="votes"
     )
 
 

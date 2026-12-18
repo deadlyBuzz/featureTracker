@@ -1,6 +1,11 @@
 # TODO
 A List of things to do for this project to record what's left.
 
+## :top: CRUD
+- [ ] Add and Update to Comments and Features.
+- [ ] Add a check that only the user that submitted can update or delete.
+
+
 ## Logon
 - [X] Update Logon to create a User on first entry
 - [ ] Add validation to use entry
@@ -21,7 +26,10 @@ A List of things to do for this project to record what's left.
 ## Overall Tasks
 - [ ] Add the Hover to the card.
 - [ ] Update the 'Secret key'
-- [ ] Address [SQLAlchemy][1] console warnings
+- [X] Address [SQLAlchemy][1] console warnings
+  > [!Done]
+  > The issue was with the back_populates being missing as SQLAlchemy did not know which end of the link was to be updated.
+
 - [ ] Add Validation to forms (New Feature, new Comment etc.)
 - [ ] Add comments to each function and class
 - [ ] Add `__repr__` function to each class.

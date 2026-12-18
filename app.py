@@ -34,7 +34,7 @@ def home():
 
 @app.route("/", methods=['POST'])
 def setUser():
-    if session['currentUser'] != "":
+    if session.get('currentUser', ''):
         print(f"Logging out user {session['currentUser']}")
         session['currentUser'] = ""
     else:
