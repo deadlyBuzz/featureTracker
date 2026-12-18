@@ -86,6 +86,33 @@ def addFeature():
     return redirect(url_for('allFeatures'))
 
 
+@app.route("/features/edit/<int:feature_id>", methods=['GET'])
+def presentFeature(feature_id):
+    projects = Project.query.all()
+    statuses = Status.query.all()
+    types = Type.query.all()
+    feature = db.get_or_404(Feature, feature_id)
+    return render_template(
+        "edit-feature.html",
+        projects=projects,
+        statuses=statuses,
+        types=types,
+        feature=feature
+        )
+
+
+@app.route("/features/edit/<int:feature_id>", methods=['POST'])
+def editFeature(feature_id):
+    feature = db.get_or_404(Feature, feature_id)
+    feature.project = request.form['projectSelect']
+    feature.title = request.form['titleInput']
+    feature.description = request.form['descriptionInput']
+    feature.status = request.form['statusSelect']
+    feature.type = request.form['typeSelect']
+    db.session.commit()
+    return redirect(url_for('showFeature', feature_id=feature.id))
+
+
 @app.route('/features/feature/<int:feature_id>', methods=['GET'])
 def showFeature(feature_id):
     feature = db.get_or_404(Feature, feature_id)
@@ -94,12 +121,29 @@ def showFeature(feature_id):
 
 @app.route('/features/feature/<int:feature_id>', methods=['POST'])
 def featureInteraction(feature_id):
-    # voteButtonVal = request.form.get('voteButton')
+    print(f"interacting with feature {feature_id}")
+    voteButtonVal = request.form.get('voteButton')
     commentButtonVal = request.form.get('commentButton')
-    print(f"Comment Button {request.form.get('commentButton')}")
+    editButtonVal = request.form.get('editButton')
+    deleteButtonVal = request.form.get('deleteButton')
+
     feature = db.get_or_404(Feature, feature_id)
+    print(f"commentButtonVal: {commentButtonVal}")
+    print(f"editButtonVal: {editButtonVal}")
+    print(f"deleteButtonVal: {deleteButtonVal}")
+
     if (commentButtonVal is not None):
+        print("Commenting loading")
         return redirect(url_for('addComment', feature_id=feature.id))
+    if (editButtonVal is not None):
+        print("Editing loading")
+        return redirect(url_for('presentFeature', feature_id=feature.id))
+    if (deleteButtonVal is not None):
+        print("Deleting feature")
+        db.session.delete(feature)
+        db.session.commit()
+        return redirect(url_for('allFeatures'))
+
     return render_template('feature.html', feature=feature)
 
 

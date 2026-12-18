@@ -2,9 +2,13 @@
 A List of things to do for this project to record what's left.
 
 ## :top: CRUD
-- [ ] Add and Update to Comments and Features.
-- [ ] Add a check that only the user that submitted can update or delete.
+- [ ] :one: Add and Update to Comments and Features.
+- [ ] :two: Add a check that only the user that submitted can update or delete.
 
+## Features
+- [ ] :three: Get the Badges for Status, Type and Vote count updated.
+- [ ] Format the 'new feature' form.
+ 
 
 ## Logon
 - [X] Update Logon to create a User on first entry

@@ -16,7 +16,7 @@ $prettyTextFont: "JetBrains Mono", monospace;
 
 @font-face {
   font-family: "OpenMono";
-  src: url("/fonts/OpenMono-Regular.woff2") format("woff2");
+  src: url("fonts/OpenMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-stretch: 100%;
   font-style: normal;
@@ -95,7 +95,7 @@ h1{
   color: $action2;
 }
 
-.featureCard button{
+.featureCard .primaryButton{
   background: $action;
   color: $surface;
   border: 1px solid $action2;
@@ -103,6 +103,25 @@ h1{
   border-radius: 5px;
   margin: 12px;
 }
+
+.featureCard .disabledButton{
+  background: $surface;
+  color: $text_muted;
+  border: 1px solid $structural;
+  padding: 3px;
+  border-radius: 5px;
+  margin: 12px;
+}
+
+.featureCard .secondaryButton{
+  background: $action2;
+  color: $surface;
+  border: 1px solid color.scale($action2, $lightness: -20%);
+  padding: 3px;
+  border-radius: 5px;
+  margin: 12px;
+}
+
 
 .featureBadge{
   background: $text_muted;

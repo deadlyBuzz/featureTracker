@@ -80,10 +80,28 @@ h1 {
   color: #E6B800;
 }
 
-.featureCard button {
+.featureCard .primaryButton {
   background: #FFD400;
   color: #161B22;
   border: 1px solid #E6B800;
+  padding: 3px;
+  border-radius: 5px;
+  margin: 12px;
+}
+
+.featureCard .disabledButton {
+  background: #161B22;
+  color: #A0AEC0;
+  border: 1px solid #525F70;
+  padding: 3px;
+  border-radius: 5px;
+  margin: 12px;
+}
+
+.featureCard .secondaryButton {
+  background: #E6B800;
+  color: #161B22;
+  border: 1px solid rgb(184, 147.2, 0);
   padding: 3px;
   border-radius: 5px;
   margin: 12px;
