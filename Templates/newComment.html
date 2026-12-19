@@ -1,6 +1,6 @@
 {% extends "base.html" %} {% block title %}Home Page{% endblock %}
 {% block content %}
-<h1>Add Comment to Feature</h1>
+<h1 id="pageID">Add Comment to Feature</h1>
 <form method="POST">
     <div class="featureCard">
         <p>Feature:</p>
@@ -9,15 +9,15 @@
         <p>{{ feature.description }}</p>
         <div class="inputGroup">
             <label for="commentTitle">Comment Title</label>
-            <input type="text" name="commentTitle" id="commentTitle">
+            <input type="text" name="commentTitle" id="commentTitle" class="formControl">
             <small>A Small one-line summary of the comment</small>
         </div>
         <div class="inputGroup">
             <label for="commentText">Comment</label>
-            <textarea name="commentText" id="commentText" rows="5"></textarea>
+            <textarea name="commentText" id="commentText" rows="5" class="formControl"></textarea>
             <small>Enter the comment for the feature</small>
         </div>
-        <button type="submit" class="primaryButton">Add Comment</button>
+        <button type="submit" class="primaryButton userButton">Add Comment</button>
     </div>
 </form>
 {% endblock %}

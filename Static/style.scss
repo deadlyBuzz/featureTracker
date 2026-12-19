@@ -234,3 +234,9 @@ h1{
   color: $text_muted;
   font-style: italic;
 }
+
+*:disabled{
+  background-color: $text_muted;
+  color: $surface;
+  text-decoration:wavy;
+}

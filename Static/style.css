@@ -217,4 +217,11 @@ h1 {
 .inputGroup small {
   color: #A0AEC0;
   font-style: italic;
+}
+
+*:disabled {
+  background-color: #A0AEC0;
+  color: #161B22;
+  -webkit-text-decoration: wavy;
+          text-decoration: wavy;
 }/*# sourceMappingURL=style.css.map */

@@ -26,9 +26,9 @@
         </div>
         <form action="{{ url_for('featureInteraction', feature_id=feature.id)}}" method="post">
             <div class="featureCardButtons">
-                <button type="submit" name="commentButton" class="primaryButton">Comment</button>
-                <button type="submit" name="editButton" class="secondaryButton">Edit Feature</button>
-                <button type="submit" name="deleteButton" class="secondaryButton">Delete Feature</button>
+                <button type="submit" name="commentButton" class="primaryButton userButton">Comment</button>
+                <button type="submit" name="editButton" class="secondaryButton userButton">Edit Feature</button>
+                <button type="submit" name="deleteButton" class="secondaryButton userButton">Delete Feature</button>
             </div>
         </form>
     </div>
@@ -41,7 +41,7 @@
             <p>{{comment.comment}}</p>
             <p>Submitted by {{ comment.users.name }} {{comment.date_submitted}}</p>
             <form action="{{ url_for('interactComment', comment_id=comment.id)}}" method="get">
-                <button type="submit" name="commentUpdateButton{{comment.id}}" class="secondaryButton">Update Comment</button>
+                <button type="submit" name="commentUpdateButton{{comment.id}}" class="secondaryButton userButton">Update Comment</button>
             </form>
         </div>
     {% else %}

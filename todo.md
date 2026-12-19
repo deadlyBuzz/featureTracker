@@ -24,7 +24,7 @@ A List of things to do for this project to record what's left.
 
 ## Logon
 - [X] Update Logon to create a User on first entry
-- [ ] Add validation to use entry
+- [X] Add validation to use entry
 - [X] Update the script for [Log On] and [Log Off] button / display
     > (Javascript?)
 
@@ -50,7 +50,7 @@ A List of things to do for this project to record what's left.
   > [!Done]
   > The issue was with the back_populates being missing as SQLAlchemy did not know which end of the link was to be updated.
 
-- [ ] Add Validation to forms (New Feature, new Comment etc.)
+- [X] Add Validation to forms (New Feature, new Comment etc.)
 - [ ] Add comments to each function and class
 - [ ] Add `__repr__` function to each class.
 - [X] Check why it is showing a failed GET for the font, though it's displaying ok.

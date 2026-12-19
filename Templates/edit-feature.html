@@ -2,7 +2,7 @@
 {% block content %}
 <h1>Features</h1>
 <section>
-    <h1>Edit Feature</h1>
+    <h1 id="pageID">Edit Feature</h1>
     <form method="post" class="featureCard">
         <div class="formGroup">
             <label for="projectSelect"></label>
@@ -34,7 +34,7 @@
                 {% endfor %}
             </select>
         </div>
-        <button type="submit" class="primaryButton">Update Feature</button>
+        <button type="submit" class="primaryButton userButton">Update Feature</button>
     </form>
     <form action="{{url_for('showFeature', feature_id=feature.id)}}"><button type="submit" class="primaryButton">Cancel</button></form>
 </section>
