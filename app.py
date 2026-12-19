@@ -73,15 +73,15 @@ def newFeature():
 
 @app.route("/features/new", methods=['POST'])
 def addFeature():
+    username = session.get("currentUser")
+
     db.session.add(Feature(
         project=request.form['projectSelect'],
         title=request.form['titleInput'],
         description=request.form['descriptionInput'],
         status=request.form['statusSelect'],
         type=request.form['typeSelect'],
-        submitted_by=User.query.first_or_404(
-            db.select(User).filter_by(
-                name=session['currentUser'])).id
+        users=db.first_or_404(db.select(User).filter_by(name=username))
     ))
     db.session.commit()
     return redirect(url_for('allFeatures'))
