@@ -1,0 +1,42 @@
+{% extends "base.html" %} {% block title %}Home Page{% endblock %}
+{% block content %}
+<h1>Projects</h1>
+<section>
+    <!--  Controls Section - add filters etc.-->
+      <h2>Projects</h2>
+      {% if errors %}
+        <div class="errorBlock">
+        <ul>
+        {% for err in errors %}
+            <li>{{ err }}</li>
+        {% endfor %}
+        </ul>
+        </div>
+        {% endif %}
+      <ul>
+      {% for project in projects %}
+        <li>
+            <div class="featureCard">
+                <header><h2>
+                    {{ project.title}}
+                </h2></header>
+                <h3>Description:</h3>
+                <p>{{ project.description }}</p>
+                <small>Project Owner: {{project.owner.name}}</small>
+                <form action="{{url_for('deleteProject', project_id=project.id)}}" method="post">
+                    <button type="submit" name="deleteButton" class="primaryButton">Delete Project</button>
+                </form>
+            </div>
+        </li>
+      {% else %}
+      <li>No projects found</li>
+      {% endfor %}
+      </ul>
+</section>
+<section>
+    <!--  -->
+    <form action="{{ url_for('newProject') }}" method="get">
+        <button type="submit" class="primaryButton">New project</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,7 +1,7 @@
 import os
 from flask import Flask, render_template, request, redirect, url_for, session
 from models import Project, Feature, User, db, Type, Status, Comment
-from datetime import datetime, timedelta
+from datetime import datetime
 
 
 app = Flask(__name__)
@@ -29,7 +29,7 @@ with app.app_context():
 
 @app.route("/", methods=['GET'])
 def home():
-    return render_template("home.html")
+    return render_template("features.html")
 
 
 @app.route("/", methods=['POST'])
@@ -223,6 +223,51 @@ def updateComment(comment_id):
         return redirect(url_for('showFeature', feature_id=feature.id))
 
     return render_template('editComment.html', comment=comment, errors=errors)
+
+
+@app.route('/projects/newProject', methods=['GET'])
+def newProject():
+    return render_template('new-project.html')
+
+
+@app.route('/projects/newProject', methods=['POST'])
+def createProject():
+    currentUser = session.get('currentUser', '')
+    projectTitle = request.form.get('titleInput')
+    projectDescription = request.form.get('descriptionInput')
+    user = db.session.scalar(
+        db.select(User).where(User.name == currentUser))
+    db.session.add(Project(
+        title=projectTitle,
+        description=projectDescription,
+        owner=user
+    ))
+    db.session.commit()
+    projects = Project.query.all()
+    errors = []
+    return render_template('projects.html', errors=errors, projects=projects)
+
+
+@app.route('/projects/delete/<int:project_id>', methods=['POST'])
+def deleteProject(project_id):
+    project = db.get_or_404(Project, project_id)
+    errors = []
+    currentUser = session.get('currentUser', '')
+    if currentUser == project.owner.name:
+        db.session.delete(project)
+        db.session.commit()
+    else:
+        errors.append(f"Only user {project.owner.name} can Delete project {project.title}")
+
+    projects = Project.query.all()
+    return render_template('projects.html', errors=errors, projects=projects)
+
+
+@app.route('/projects/')
+def showProjects():
+    errors = []
+    projects = Project.query.all()
+    return render_template('projects.html', errors=errors, projects=projects)
 
 
 if __name__ == "__main__":

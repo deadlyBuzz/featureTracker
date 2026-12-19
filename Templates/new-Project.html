@@ -1,0 +1,20 @@
+{% extends "base.html" %} {% block title %}Home Page{% endblock %}
+{% block content %}
+<h1>Projects</h1>
+<section>
+    <h1>New Project</h1>
+    <form method="post" class="featureCard">
+        <div class="formGroup">
+            <label for="titleInput">Project Title</label>
+            <input type="text" name="titleInput" id="titleInput" class="formControl">
+        </div>
+        <div class="formGroup">
+            <label for="descriptionInput">Project Description</label>
+            <textarea name="descriptionInput" id="descriptionInput" class="formControl" rows="5"></textarea>
+        </div>
+        <button type="submit" class="primaryButton">Add Project</button>
+    </form>
+    <form action="{{url_for('showProjects')}}"><button type="submit" class="primaryButton">Cancel</button></form>
+</section>
+
+{% endblock %}
