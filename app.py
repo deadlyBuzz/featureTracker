@@ -171,7 +171,7 @@ def addComment(feature_id):
         title=request.form.get('commentTitle'),
         comment=request.form.get('commentText'),
         date_submitted=datetime.today(),
-        users=db.first_or_404(db.select(User).filter_by(name=username))
+        users=db.first_or_404(db.select(User).filter_by(name=username)),
         features=feature
     ))
     db.session.commit()

@@ -182,7 +182,7 @@ class Vote(db.Model):
 
     # relationships
     features = db.relationship(
-        "Feature", 
+        "Feature",
         back_populates="votes"
     )
 
