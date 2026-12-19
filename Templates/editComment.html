@@ -23,4 +23,13 @@
 
     </div>
 </form>
+{% if errors %}
+<div class="errorBlock">
+    <ul>
+    {% for err in errors %}
+        <li>{{ err }}</li>
+    {% endfor %}
+    </ul>
+</div>
+{% endif %}
 {% endblock %}

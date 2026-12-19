@@ -122,7 +122,9 @@ def showFeature(feature_id):
 @app.route('/features/feature/<int:feature_id>', methods=['POST'])
 def featureInteraction(feature_id):
     print(f"interacting with feature {feature_id}")
-    voteButtonVal = request.form.get('voteButton')
+    errors = []
+    currentUser = session.get('currentUser', '')
+
     commentButtonVal = request.form.get('commentButton')
     editButtonVal = request.form.get('editButton')
     deleteButtonVal = request.form.get('deleteButton')
@@ -137,12 +139,21 @@ def featureInteraction(feature_id):
         return redirect(url_for('addComment', feature_id=feature.id))
     if (editButtonVal is not None):
         print("Editing loading")
-        return redirect(url_for('presentFeature', feature_id=feature.id))
+        if currentUser == feature.users.name:
+            return redirect(url_for('presentFeature', feature_id=feature.id))
+        else:
+            errors.append(f"only user {feature.users.name} can edit this feature")
+            return render_template('feature.html', feature=feature, errors=errors)
+
     if (deleteButtonVal is not None):
         print("Deleting feature")
-        db.session.delete(feature)
-        db.session.commit()
-        return redirect(url_for('allFeatures'))
+        if currentUser == feature.users.name:
+            db.session.delete(feature)
+            db.session.commit()
+            return redirect(url_for('allFeatures'))
+        else:
+            errors.append(f"only user {feature.users.name} can delete this feature")
+            return render_template('feature.html', feature=feature, errors=errors)
 
     return render_template('feature.html', feature=feature)
 
@@ -169,12 +180,15 @@ def addComment(feature_id):
 
 @app.route('/comments/<int:comment_id>', methods=['GET'])
 def interactComment(comment_id):
+    errors = []
     comment = db.get_or_404(Comment, comment_id)
-    return render_template('editComment.html', comment=comment)
+    return render_template('editComment.html', comment=comment, errors=errors)
 
 
 @app.route('/comments/<int:comment_id>', methods=['POST'])
 def updateComment(comment_id):
+    errors = []
+    currentUser = session.get('currentUser', '')
     comment = db.get_or_404(Comment, comment_id)
     feature = comment.features
     delButtonVal = request.form.get('deleteButton')
@@ -185,22 +199,30 @@ def updateComment(comment_id):
     print(f"cancelButton: {cancelButtonVal}")
 
     if (delButtonVal is not None):
-        print(f"Deleting Comment titled {comment.title}")
-        db.session.delete(comment)
-        db.session.commit()
-        return redirect(url_for('showFeature', feature_id=feature.id))
+        if currentUser == comment.users.name:
+            print(f"Deleting Comment titled {comment.title}")
+            db.session.delete(comment)
+            db.session.commit()
+            return redirect(url_for('showFeature', feature_id=feature.id))
+        else:
+            errors.append(f'only user {comment.users.name} can Delete this comment')
+            return render_template('editComment.html', comment=comment, errors=errors)
 
     if (updateButtonVal is not None):
-        print(f"Updating Comment titled {comment.title}")
-        comment.title = request.form.get('commentTitle')
-        comment.comment = request.form.get('commentText')
-        db.session.commit()
-        return redirect(url_for('showFeature', feature_id=feature.id))
+        if currentUser == comment.users.name:
+            print(f"Updating Comment titled {comment.title}")
+            comment.title = request.form.get('commentTitle')
+            comment.comment = request.form.get('commentText')
+            db.session.commit()
+            return redirect(url_for('showFeature', feature_id=feature.id))
+        else:
+            errors.append(f'only user {comment.users.name} can Update this comment')
+            return render_template('editComment.html', comment=comment, errors=errors)
 
     if (cancelButtonVal is not None):
         return redirect(url_for('showFeature', feature_id=feature.id))
 
-    return render_template('editComment.html', comment=comment)
+    return render_template('editComment.html', comment=comment, errors=errors)
 
 
 if __name__ == "__main__":

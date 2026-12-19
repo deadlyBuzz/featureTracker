@@ -1,6 +1,15 @@
 {% extends "base.html" %} {% block title %}Home Page{% endblock %}
 {% block content %}
 <h1>Feature Display</h1>
+{% if errors %}
+<div class="errorBlock">
+    <ul>
+    {% for err in errors %}
+        <li>{{ err }}</li>
+    {% endfor %}
+    </ul>
+</div>
+{% endif %}
 <section>
     <div class="featureCard">
         <h2>Feature</h2>
@@ -16,7 +25,6 @@
             <span class="featureBadge">Votes</span>
             <form action="{{ url_for('featureInteraction', feature_id=feature.id)}}" method="post">
                 <div class="featureCardButtons">
-                    <button type="button" name="voteButton" class="disabledButton">Vote</button>
                     <button type="submit" name="commentButton" class="primaryButton">Comment</button>
                     <button type="submit" name="editButton" class="secondaryButton">Edit Feature</button>
                     <button type="submit" name="deleteButton" class="secondaryButton">Delete Feature</button>

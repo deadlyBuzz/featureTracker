@@ -8,7 +8,10 @@ A List of things to do for this project to record what's left.
   
   > [!Done]
   > All done.
-- [ ] :two: Add a check that only the user that submitted can update or delete.
+- [X] :two: Add a check that only the user that submitted can update or delete.
+> [!Done]
+  > All done.  
+  > Would like to have prevented getting to the 'Update comment' field but its easier and quicker to do t this way
 
 ## Features
 - [ ] :three: Get the Badges for Status, Type and Vote count updated.
