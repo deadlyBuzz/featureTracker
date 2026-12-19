@@ -167,5 +167,41 @@ def addComment(feature_id):
     return redirect(url_for('showFeature', feature_id=feature_id))
 
 
+@app.route('/comments/<int:comment_id>', methods=['GET'])
+def interactComment(comment_id):
+    comment = db.get_or_404(Comment, comment_id)
+    return render_template('editComment.html', comment=comment)
+
+
+@app.route('/comments/<int:comment_id>', methods=['POST'])
+def updateComment(comment_id):
+    comment = db.get_or_404(Comment, comment_id)
+    feature = comment.features
+    delButtonVal = request.form.get('deleteButton')
+    updateButtonVal = request.form.get('updateButton')
+    cancelButtonVal = request.form.get('cancelButton')
+    print(f"delButton: {delButtonVal}")
+    print(f"updButton: {updateButtonVal}")
+    print(f"cancelButton: {cancelButtonVal}")
+
+    if (delButtonVal is not None):
+        print(f"Deleting Comment titled {comment.title}")
+        db.session.delete(comment)
+        db.session.commit()
+        return redirect(url_for('showFeature', feature_id=feature.id))
+
+    if (updateButtonVal is not None):
+        print(f"Updating Comment titled {comment.title}")
+        comment.title = request.form.get('commentTitle')
+        comment.comment = request.form.get('commentText')
+        db.session.commit()
+        return redirect(url_for('showFeature', feature_id=feature.id))
+
+    if (cancelButtonVal is not None):
+        return redirect(url_for('showFeature', feature_id=feature.id))
+
+    return render_template('editComment.html', comment=comment)
+
+
 if __name__ == "__main__":
     app.run(debug=True)

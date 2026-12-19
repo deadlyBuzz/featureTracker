@@ -32,6 +32,9 @@
             <h3>{{comment.title}}</h3>
             <p>{{comment.comment}}</p>
             <p>Submitted by {{ comment.users.name }} {{comment.date_submitted}}</p>
+            <form action="{{ url_for('interactComment', comment_id=comment.id)}}" method="get">
+                <button type="submit" name="commentUpdateButton{{comment.id}}" class="secondaryButton">Update Comment</button>
+            </form>
         </div>
     {% else %}
     <p>No comments for feature "{{ feature.title }}" yet</p>

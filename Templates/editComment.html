@@ -1,0 +1,26 @@
+{% extends "base.html" %} {% block title %}Home Page{% endblock %}
+{% block content %}
+<h1>Add Comment to Feature</h1>
+<form method="POST">
+    <div class="featureCard">
+        <p>Feature:</p>
+        <h4>{{ comment.features.title }}</h4>
+        <p>Description:</p>
+        <p>{{ comment.features.description }}</p>
+        <div class="inputGroup">
+            <label for="commentTitle">Comment Title</label>
+            <input type="text" name="commentTitle" id="commentTitle" value="{{comment.title}}">
+            <small>A Small one-line summary of the comment</small>
+        </div>
+        <div class="inputGroup">
+            <label for="commentText">Comment</label>
+            <textarea name="commentText" id="commentText" rows="5">{{comment.comment}}</textarea>
+            <small>Enter the comment for the feature</small>
+        </div>
+        <button type="submit" name="updateButton" class="primaryButton">update Comment</button>
+        <button type="submit" name="deleteButton" class="secondaryButton">Delete Comment</button>
+        <button type="submit" name="cancelButton" class="secondaryButton">Cancel</button>
+
+    </div>
+</form>
+{% endblock %}

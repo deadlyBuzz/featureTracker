@@ -2,17 +2,21 @@
 A List of things to do for this project to record what's left.
 
 ## :top: CRUD
-- [ ] :one: Add and Update to Comments and Features.
+- [X] :one: Add and Update to Comments and Features.
   > [!Done]
   > Have the Delete and Update done for Features
   
-  > [!Todo]
-  > next is the comments.
+  > [!Done]
+  > All done.
 - [ ] :two: Add a check that only the user that submitted can update or delete.
 
 ## Features
 - [ ] :three: Get the Badges for Status, Type and Vote count updated.
-- [ ] Format the 'new feature' form.
+  > [!Todo]
+  > Badges are done but votes will have to change to comment count.
+- [X] Format the 'new feature' form.
+  > [!Done]
+  > All done.
 
 
 ## Logon
@@ -30,10 +34,14 @@ A List of things to do for this project to record what's left.
 - [X] Pretty up the new comment card
 
 ## Votes
-- [ ] Have to add the votes system to the page, although at this stage, it may be better to leave it out completely.
+- [ ] :x: ~~Have to add the votes system to the page, although at this stage, it may be better to leave it out completely.~~ 
+  > [!Missing]
+  > Not being done.  Will take too much time.
 
 ## Overall Tasks
-- [ ] Add the Hover to the card.
+- [X] Add the Hover to the card.
+  > [!Done]
+  > All Done.
 - [ ] Update the 'Secret key'
 - [X] Address [SQLAlchemy][1] console warnings
   > [!Done]
