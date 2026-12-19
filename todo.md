@@ -45,7 +45,10 @@ A List of things to do for this project to record what's left.
 - [X] Add the Hover to the card.
   > [!Done]
   > All Done.
-- [ ] Update the 'Secret key'
+- [X] Update the 'Secret key'
+  > [!Done]
+  > All Done.
+
 - [X] Address [SQLAlchemy][1] console warnings
   > [!Done]
   > The issue was with the back_populates being missing as SQLAlchemy did not know which end of the link was to be updated.
