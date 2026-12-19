@@ -162,6 +162,7 @@ def featureInteraction(feature_id):
 @app.route('/features/feature/<int:feature_id>/newcomment', methods=['POST', 'GET'])
 def addComment(feature_id):
     feature = db.get_or_404(Feature, feature_id)
+    username = session.get("currentUser")
 
     if request.method == 'GET':
         return render_template('newcomment.html', feature=feature)
@@ -170,9 +171,7 @@ def addComment(feature_id):
         title=request.form.get('commentTitle'),
         comment=request.form.get('commentText'),
         date_submitted=datetime.today(),
-        owner=User.query.first_or_404(
-            db.select(User).filter_by(
-                name=session['currentUser'])).id,
+        users=db.first_or_404(db.select(User).filter_by(name=username))
         features=feature
     ))
     db.session.commit()

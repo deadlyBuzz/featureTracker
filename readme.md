@@ -41,5 +41,78 @@ _Complete Wireframe_
 and Started Developing.
 
 ## How To
+Navigate to the site https://featuretracker-01ne.onrender.com/
+This will start at the home page
+This is the same as the feature page.
+The page will show the list of features on the system.
 
+To see the details if a feature - click on the header.
+This will bring you to the page showing you more details of the feature and the comment list for that feature.
 
+From here, you can update the feature or add a new comment.
+>[!Note]
+> You can only edit or delete a feature / comment if you are the owner.
+
+Press `Comment` to add a new comment to the feature.
+You can fill in your details and when ready; press `Add Comment` to add the comment.
+
+## Development
+Development has been quite tricky.
+Getting the details around the mapping between the classes in the models wasn't easy.
+I had finally throught I had a breakthrough when I learned you could just remove the `back_populates` attribute in the relationship declaration, but this threw up a pile of errors on the log, so I had to use ==Google Gemini== to explain and help me outline the relevant 'back-populates' fields
+The full development history can be seen in the Github profile https://github.com/deadlyBuzz/featureTracker/tree/main but the key summaries are as follows...
+
+### table name:
+I had a very tricky error being thrown up by SQLAlchemy.  The error wasn;t clear what the problem was 
+>"sqlalchemy.exc.NoForeignKeysError: Could not determine join condition between parent/child tables on relationship Feature.statuses - there are no foreign keys linking these tables. Ensure that referencing columns are associated with a ForeignKey or ForeignKeyConstraint, or specify a 'primaryjoin' expression." 
+
+so after tearing my bald out for a few hours,  I dumped my models.py file into ==Google Gemini== along with the error code.
+I had a typo in my tablename definition 
+```python
+__tablename__ = 'stautses' # <- Should have read statuses
+```
+
+### Selecting the user object
+
+I had a few issues with the line 
+```python
+submitted_by=User.query.first_or_404(
+            db.select(User).filter_by(
+                name=session['currentUser'])).id
+```
+
+not reading back the right user.  This caught me right to the last few issues, again a conversation with ==google gemini== helped me find this.
+
+### Drop Table
+During debug, I needed to drop a table after the data had not been updated.
+I was missing a column in comments from the EDR.
+At this point, I had a nice bit of Data here so i didn't want to delete the whole `.db` file so I downloaded DB Browser for SQL Lite https://sqlitebrowser.org/ and just dropped the talbe using using SQL from here.
+
+### request.form.get
+I had a good few issues with this, along with `return redirect()` and `return render_template()` to decide which was to be used.
+During development I got a lot of errors in `request.form.get` which ate up even more time.
+I ended up mapping these out from the examples:
+
+![Default Link](/static/images/request_form_get_1.svg)
+*Mapped link from my original setup that worked*
+
+![Yonu Link](/static/images/request_form_get_2.svg)
+*Mapped link from my a class example*
+
+and even at that had to stop and step through editing, creating and viewing comments, features and projects.
+
+### Time
+>[!Quote] Time is the fire in which we burn
+> *soran: Star trek ,Generations, 1994*
+
+Though this was a smaller project and a lot of the code could have been taken from the last module, I still had lots of hiccups and delays with things being almost right or not working.
+I tracked the time and work to do in the todo.md file in the repo but had to leave out some features I really wanted to achieve.
+1. The Vote button.
+I had really wanted to add a vote button and record votes as a tool to identify and prioritise which features to implement but Alas, it was not to be.
+2. Comments
+I agree, comments are really bad here.  I'm hoping that it is 'Self documenting' *(though I really hate that phrase)* and that the design docs make up for it.
+3. Try/Throw/Catch
+I had intended in wrapping all of these in my queries but instead I have to resort to relying on the checks and form validations I have to implement this.
+
+I hope you enjoy using, reading and reviewing the project
+Alan

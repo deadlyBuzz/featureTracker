@@ -15,7 +15,6 @@
                     <li><a href="{{ url_for('allFeatures') }}">Home</a></li>
                     <li><a href="{{ url_for('showProjects') }}">Projects</a></li>
                     <li><a href="{{ url_for('allFeatures')}}">Features</a></li>
-                    <li><a href="#">About</a></li>
                 </ul>
                 <form name="userLogonForm" action="{{url_for('setUser')}}" method="post">
                     {% if 'currentUser' in session and session.currentUser != "" %}
