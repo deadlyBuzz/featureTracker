@@ -5,7 +5,7 @@ from datetime import datetime
 
 
 app = Flask(__name__)
-app.secret_key = 'temp'
+app.secret_key = os.getenv('SECRET_KEY')
 
 if app.debug:
     # Locally, fall back to a SQLite file in the instance/ folder
