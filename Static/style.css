@@ -127,12 +127,42 @@ h1 {
   width: 67%;
 }
 
+.featureControls {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
+
+.featureButtons {
+  display: flex;
+  justify-content: space-evenly;
+}
+
 .featureBadge {
   background: #A0AEC0;
   color: #161B22;
   border: none;
   border-radius: 5px;
   padding: 3px;
+  margin: 10px;
+}
+
+.statusBadge {
+  background: #baa4e5;
+  color: #161B22;
+  border: none;
+  border-radius: 5px;
+  padding: 3px;
+  margin: 10px;
+}
+
+.typeBadge {
+  background: #c082a9;
+  color: #161B22;
+  border: none;
+  border-radius: 5px;
+  padding: 3px;
+  margin: 10px;
 }
 
 .commentCard {

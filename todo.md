@@ -1,22 +1,22 @@
 # TODO
 A List of things to do for this project to record what's left.
 
-## :top: CRUD
-- [X] :one: Add and Update to Comments and Features.
+## CRUD
+- [X] Add and Update to Comments and Features.
   > [!Done]
   > Have the Delete and Update done for Features
   
   > [!Done]
   > All done.
-- [X] :two: Add a check that only the user that submitted can update or delete.
+- [X] Add a check that only the user that submitted can update or delete.
 > [!Done]
   > All done.  
   > Would like to have prevented getting to the 'Update comment' field but its easier and quicker to do t this way
 
 ## Features
-- [ ] :three: Get the Badges for Status, Type and Vote count updated.
-  > [!Todo]
-  > Badges are done but votes will have to change to comment count.
+- [X] Get the Badges for Status, Type and Vote count updated.
+  > [!Done]
+  > Badges are done, as is the comment count (Thanks Google Gemini)
 - [X] Format the 'new feature' form.
   > [!Done]
   > All done.

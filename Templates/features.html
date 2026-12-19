@@ -17,9 +17,9 @@
                 <h3>Description:</h3>
                 <p>{{ feature.description }}</p>
                 <div class="featureControls">
-                    <span class="featureBadge">Status: {{feature.statuses.title}}</span>
-                    <span class="featureBadge">Type: {{feature.types.title}}</span>
-                    <span class="featureBadge">Votes</span>
+                    <span class="statusBadge">Status: {{feature.statuses.title}}</span>
+                    <span class="typeBadge">Type: {{feature.types.title}}</span>
+                    <span class="featureBadge">Comments: {{feature.comments | length}}</span>
                 </div>
             </div>
         </li>

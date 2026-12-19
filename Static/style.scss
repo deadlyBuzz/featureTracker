@@ -8,6 +8,8 @@ $text_muted: #A0AEC0;
 $action: #FFD400;
 $action2: #E6B800;
 $structural: #525F70;
+$statusColour: #baa4e5;
+$typeColour: #c082a9;
 
 $cardRadius: 5px;
 
@@ -141,6 +143,16 @@ h1{
 .featureCard .formGroup .formControl{
   width: 67%;
 }
+.featureControls{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
+
+.featureButtons{
+  display:flex;
+  justify-content:space-evenly ;
+}
 
 .featureBadge{
   background: $text_muted;
@@ -148,6 +160,25 @@ h1{
   border: none;
   border-radius: 5px;
   padding: 3px;
+  margin: 10px;
+}
+
+.statusBadge{
+  background: $statusColour;
+  color: $surface;
+  border: none;
+  border-radius: 5px;
+  padding: 3px;
+  margin: 10px;
+}
+
+.typeBadge{
+  background: $typeColour;
+  color: $surface;
+  border: none;
+  border-radius: 5px;
+  padding: 3px;
+  margin: 10px;
 }
 
 .commentCard{
