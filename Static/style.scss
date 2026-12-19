@@ -86,7 +86,11 @@ h1{
   padding-top: 0.5rem;
   max-width: 400px;
   margin-bottom: 20px;
-  box-shadow: 0 8px 24px #FFD40080;
+  box-shadow: 0 8px 24px color.scale($surface, $lightness: 30%);
+}
+
+.featureCard:hover{
+  box-shadow: 0 8px 24px color.scale($action2, $lightness: -30%);
 }
 
 .featureCard header{
@@ -95,7 +99,7 @@ h1{
   color: $action2;
 }
 
-.featureCard .primaryButton{
+.primaryButton{
   background: $action;
   color: $surface;
   border: 1px solid $action2;
@@ -104,7 +108,7 @@ h1{
   margin: 12px;
 }
 
-.featureCard .disabledButton{
+.disabledButton{
   background: $surface;
   color: $text_muted;
   border: 1px solid $structural;
@@ -113,7 +117,7 @@ h1{
   margin: 12px;
 }
 
-.featureCard .secondaryButton{
+.secondaryButton{
   background: $action2;
   color: $surface;
   border: 1px solid color.scale($action2, $lightness: -20%);
@@ -121,6 +125,23 @@ h1{
   border-radius: 5px;
   margin: 12px;
 }
+
+.featureCard .formGroup{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 12px;
+
+}
+
+.featureCard .formGroup label{
+  width: 33%;
+  padding-right: 5px;
+}
+.featureCard .formGroup .formControl{
+  width: 67%;
+}
+
 
 
 .featureBadge{

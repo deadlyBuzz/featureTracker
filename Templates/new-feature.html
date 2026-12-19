@@ -3,39 +3,40 @@
 <h1>Features</h1>
 <section>
     <h1>New Feature</h1>
-    <form method="post">
-        <div>
-            <label for="projectSelect"></label>
-            <select name="projectSelect" id="projectSelect">
+    <form method="post" class="featureCard">
+        <div class="formGroup">
+            <label for="projectSelect">Project:</label>
+            <select name="projectSelect" id="projectSelect" class="formControl">
                 {% for project in projects %}
                     <option value="{{ project.id}}">{{ project.title}}</option>
                 {% endfor %}
             </select>
         </div>
-        <div>
+        <div class="formGroup">
             <label for="titleInput">Feature Title</label>
-            <input type="text" name="titleInput" id="titleInput" placeholder="&lt;enter the feature title here&gt;">
+            <input type="text" name="titleInput" id="titleInput" placeholder="&lt;enter the feature title here&gt;" class="formControl">
         </div>
-        <div>
+        <div class="formGroup">
             <label for="descriptionInput">Feature Description</label>
-            <input type="text" name="descriptionInput" id="descriptionInput" placeholder="&lt;enter feature description here&gt;">
+            <textarea name="descriptionInput" id="descriptionInput" placeholder="&lt;enter feature description here&gt;" rows="5" class="formControl"></textarea>
         </div>
-        <div><label for="statusSelect">Status:</label>
-            <select name="statusSelect" id="statusSelect">
+        <div class="formGroup"><label for="statusSelect">Status:</label>
+            <select name="statusSelect" id="statusSelect" class="formControl">
                 {% for status in statuses %}
                     <option value="{{ status.id }}">{{ status.title }}</option>
                 {% endfor %}
             </select>
         </div>
-        <div><label for="typeSelect">Type: </label>
-            <select name="typeSelect" id="typeSelect">
+        <div class="formGroup"><label for="typeSelect">Type: </label>
+            <select name="typeSelect" id="typeSelect" class="formControl">
                 {% for type in types %}
                     <option value="{{ type.id }}">{{ type.title }}</option>
                 {% endfor %}
             </select>
         </div>
-        <button type="submit">Create Feature</button>
+        <button type="submit" class="primaryButton">Create Feature</button>
     </form>
+    <form action="{{url_for('allFeatures')}}"><button type="submit" class="primaryButton">Cancel</button></form>
 </section>
 
 {% endblock %}

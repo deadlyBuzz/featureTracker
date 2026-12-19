@@ -11,8 +11,8 @@
         <p>{{ feature.projects.description}}</p>
         <p>Submitted By: <span>{{ feature.users.name }}</span></p>
         <div class="featureControls">
-            <span class="featureBadge">Status</span>
-            <span class="featureBadge">Type</span>
+            <span class="featureBadge">Status: {{feature.statuses.title}}</span>
+            <span class="featureBadge">Type: {{feature.types.title}}</span>
             <span class="featureBadge">Votes</span>
             <form action="{{ url_for('featureInteraction', feature_id=feature.id)}}" method="post">
                 <div class="featureCardButtons">
