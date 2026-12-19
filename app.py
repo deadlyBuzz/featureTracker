@@ -1,6 +1,6 @@
 import os
 from flask import Flask, render_template, request, redirect, url_for, session
-from models import Project, Feature, User, db, Type, Status, Comment
+from models import Project, Feature, User, db, Type, Status, Comment, seed_data
 from datetime import datetime
 
 
@@ -29,7 +29,8 @@ with app.app_context():
 
 @app.route("/", methods=['GET'])
 def home():
-    return render_template("features.html")
+    features = Feature.query.all()
+    return render_template('features.html', features=features)
 
 
 @app.route("/", methods=['POST'])
@@ -269,6 +270,11 @@ def showProjects():
     projects = Project.query.all()
     return render_template('projects.html', errors=errors, projects=projects)
 
+@app.route('/seed')
+def seedTables():
+    seed_data()
+    features = Feature.query.all()
+    return render_template('features.html', features=features)
 
 if __name__ == "__main__":
     app.run(debug=True)
