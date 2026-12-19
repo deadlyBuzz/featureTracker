@@ -159,12 +159,12 @@ def featureInteraction(feature_id):
     return render_template('feature.html', feature=feature)
 
 
-@app.route('/features/feature/<int:feature_id>/newComment', methods=['POST', 'GET'])
+@app.route('/features/feature/<int:feature_id>/newcomment', methods=['POST', 'GET'])
 def addComment(feature_id):
     feature = db.get_or_404(Feature, feature_id)
 
     if request.method == 'GET':
-        return render_template('newComment.html', feature=feature)
+        return render_template('newcomment.html', feature=feature)
 
     db.session.add(Comment(
         title=request.form.get('commentTitle'),
@@ -183,7 +183,7 @@ def addComment(feature_id):
 def interactComment(comment_id):
     errors = []
     comment = db.get_or_404(Comment, comment_id)
-    return render_template('editComment.html', comment=comment, errors=errors)
+    return render_template('editcomment.html', comment=comment, errors=errors)
 
 
 @app.route('/comments/<int:comment_id>', methods=['POST'])
@@ -207,7 +207,7 @@ def updateComment(comment_id):
             return redirect(url_for('showFeature', feature_id=feature.id))
         else:
             errors.append(f'only user {comment.users.name} can Delete this comment')
-            return render_template('editComment.html', comment=comment, errors=errors)
+            return render_template('editcomment.html', comment=comment, errors=errors)
 
     if (updateButtonVal is not None):
         if currentUser == comment.users.name:
@@ -218,12 +218,12 @@ def updateComment(comment_id):
             return redirect(url_for('showFeature', feature_id=feature.id))
         else:
             errors.append(f'only user {comment.users.name} can Update this comment')
-            return render_template('editComment.html', comment=comment, errors=errors)
+            return render_template('editcomment.html', comment=comment, errors=errors)
 
     if (cancelButtonVal is not None):
         return redirect(url_for('showFeature', feature_id=feature.id))
 
-    return render_template('editComment.html', comment=comment, errors=errors)
+    return render_template('editcomment.html', comment=comment, errors=errors)
 
 
 @app.route('/projects/newProject', methods=['GET'])

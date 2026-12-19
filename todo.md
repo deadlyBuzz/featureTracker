@@ -64,17 +64,23 @@ A List of things to do for this project to record what's left.
   > [!Done]
   > Simple being the operative word.
 
-- [ ] Add Try/Throw/Catch error checking to classes
-
+- [ ] :x: ~~Add Try/Throw/Catch error checking to classes~~
+> [!Missing]
+> Not being done.  Will take too much time.
 ## Deployment
-- [ ] Host Database in Neon
-- [ ] Deploy to Retool
+- [X] Host Database in Neon
+> [!Done]
+> Deployed today - a raw database.
+
+- [X] Deploy to render
+> [!Done]
+> Deployed today - a raw database.
 
 ## Writeup
 - [ ] Add Readme
 - [ ] Include issues with the relationships and table name.
 - [ ] Include DB Drop using DBBrowser for database sync.
-- [ ] Include 
+- [ ] Include SQLAlchemy warnings
 
 
 [1]: SQL Alchemy Warnings:
