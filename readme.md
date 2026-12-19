@@ -56,6 +56,12 @@ From here, you can update the feature or add a new comment.
 Press `Comment` to add a new comment to the feature.
 You can fill in your details and when ready; press `Add Comment` to add the comment.
 
+### Logging On
+Almost all of the features on the site can only be used if you log on.
+To Log on, just enter your name on the logon field.
+If you have not already logged on, it will be added to the user database with the email &lt;name>@example.com.
+
+
 ## Development
 Development has been quite tricky.
 Getting the details around the mapping between the classes in the models wasn't easy.
